@@ -1,0 +1,155 @@
+/* Keys Realty — Locked Design Tokens from Figma node-id=21-4 */
+:root {
+  /* Font Family */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Background & Surface Colors */
+  --kr-bg-white: #ffffff;
+  --kr-bg-surface: #f4f6f9;
+  --kr-bg-navy-deep: #0f1c2e;
+  --kr-bg-navy: #132e50;
+  --kr-bg-select-tint: #d6e0f0;
+  --kr-bg-input: #edf1f5;
+  --kr-bg-placeholder: #dbdee5;
+  --kr-bg-footer-card: rgba(255, 255, 255, 0.96);
+
+  /* Brand & Accent Colors */
+  --kr-accent-cyan: #13a1cd;
+  --kr-accent-cyan-muted: rgba(19, 161, 205, 0.35);
+
+  /* Text Colors */
+  --kr-text-navy: #132e50;
+  --kr-text-navy-deep: #0f1c2e;
+  --kr-text-slate: #5c6675;
+  --kr-text-slate-dark: #454f5e;
+  --kr-text-slate-80: rgba(92, 102, 117, 0.8);
+  --kr-text-slate-85: rgba(92, 102, 117, 0.85);
+  --kr-text-white: #ffffff;
+  --kr-text-white-90: rgba(255, 255, 255, 0.9);
+  --kr-text-white-85: rgba(255, 255, 255, 0.85);
+  --kr-text-white-80: rgba(255, 255, 255, 0.8);
+  --kr-text-white-70: rgba(255, 255, 255, 0.7);
+  --kr-text-white-55: rgba(255, 255, 255, 0.55);
+
+  /* Borders & Hairlines */
+  --kr-border-navy-12: rgba(19, 46, 80, 0.12);
+  --kr-border-navy-10: rgba(19, 46, 80, 0.1);
+  --kr-border-navy-40: rgba(19, 46, 80, 0.4);
+  --kr-border-white-35: rgba(255, 255, 255, 0.35);
+  --kr-border-white-60: rgba(255, 255, 255, 0.6);
+  --kr-border-white-90: rgba(255, 255, 255, 0.9);
+
+  /* Overlay & Pill Surfaces */
+  --kr-overlay-tab-active: rgba(255, 255, 255, 0.9);
+  --kr-overlay-tab-inactive: rgba(255, 255, 255, 0.35);
+  --kr-tag-open-bg: rgba(5, 13, 26, 0.55);
+  --kr-open-btn-bg: rgba(5, 13, 26, 0.35);
+  --kr-contact-pill-bg: rgba(255, 255, 255, 0.16);
+
+  /* Gradients */
+  --kr-scrim-hero: linear-gradient(
+    180deg,
+    rgba(8, 18, 33, 0.7) 0%,
+    rgba(8, 18, 33, 0.6) 50%,
+    rgba(8, 18, 33, 0.78) 100%
+  );
+  --kr-scrim-property: linear-gradient(
+    180deg,
+    rgba(5, 13, 26, 0.45) 0%,
+    rgba(5, 13, 26, 0.25) 25%,
+    rgba(5, 13, 26, 0.5) 50%,
+    rgba(5, 13, 26, 0.4) 72%,
+    rgba(5, 13, 26, 0.9) 100%
+  );
+  --kr-scrim-team: linear-gradient(
+    180deg,
+    rgba(10, 20, 36, 0) 50%,
+    rgba(10, 20, 36, 0.6) 78%,
+    rgba(10, 20, 36, 0.95) 100%
+  );
+  --kr-footer-backdrop: linear-gradient(
+      180deg,
+      #f4f6f9 0%,
+      rgba(244, 246, 249, 0) 24%
+    ),
+    radial-gradient(
+      ellipse 58% 66% at 17.6% 68%,
+      rgba(171, 229, 247, 0.62) 0%,
+      rgba(194, 235, 250, 0.28) 60%,
+      rgba(194, 235, 250, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 58% 66% at 80% 68%,
+      rgba(190, 206, 254, 0.58) 0%,
+      rgba(201, 217, 252, 0.25) 60%,
+      rgba(201, 217, 252, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #f4f6f9 0%,
+      rgba(236, 242, 252, 0.95) 42%,
+      #e0eefd 100%
+    );
+
+  /* Typography Scale */
+  --kr-text-nav: 13px;
+  --kr-track-nav: 1.82px;
+  --kr-text-hero-h1: 48px;
+  --kr-track-hero-h1: 1.92px;
+  --kr-text-eyebrow: 11px;
+  --kr-track-eyebrow-wide: 2.2px;
+  --kr-track-eyebrow-pill: 1.76px;
+  --kr-text-statement: 27px;
+  --kr-leading-statement: 44px;
+  --kr-text-section-h2: 44px;
+  --kr-leading-properties-h2: 52px;
+  --kr-leading-team-h2: 54px;
+  --kr-track-team-h2: -0.44px;
+  --kr-text-newsletter-eyebrow: 12.608px;
+  --kr-track-newsletter-eyebrow: 2.5217px;
+  --kr-text-newsletter-h2: 45.849px;
+  --kr-leading-newsletter-h2: 55.019px;
+  --kr-track-newsletter-h2: -0.4585px;
+  --kr-text-newsletter-body: 17.193px;
+  --kr-leading-newsletter-body: 28.656px;
+  --kr-text-footer-h2: 54px;
+  --kr-leading-footer-h2: 64px;
+  --kr-track-footer-h2: -1.08px;
+  --kr-text-footer-sub: 17px;
+  --kr-leading-footer-sub: 28px;
+
+  /* Radii */
+  --kr-radius-property: 14px;
+  --kr-radius-team: 18px;
+  --kr-radius-newsletter: 27.509px;
+  --kr-radius-newsletter-input: 16.047px;
+  --kr-radius-newsletter-btn: 11.462px;
+  --kr-radius-footer: 32px;
+  --kr-radius-pill: 999px;
+
+  /* Shadows */
+  --kr-shadow-property: 0px 16px 40px 0px rgba(13, 28, 51, 0.12);
+  --kr-shadow-newsletter: 0px 2.292px 6.877px 0px rgba(13, 28, 51, 0.04),
+    0px 27.509px 68.774px 0px rgba(13, 28, 51, 0.08);
+  --kr-shadow-footer: 0px 2px 8px 0px rgba(13, 28, 51, 0.03),
+    0px 20px 56px 0px rgba(13, 28, 51, 0.06);
+  --kr-shadow-cta-primary: 0px 10px 24px 0px rgba(19, 161, 205, 0.28);
+  --kr-shadow-cta-secondary: 0px 4px 14px 0px rgba(13, 28, 51, 0.07);
+  --kr-shadow-pill-input: 0px 8px 20px 0px rgba(13, 28, 51, 0.06);
+
+  /* Layout & Spacing */
+  --kr-container-main: 1120px;
+  --kr-container-grid: 1119px;
+  --kr-container-hero: 852px;
+  --kr-container-newsletter: 1283.774px;
+  --kr-container-team: 1780px;
+  --kr-nav-height: 96px;
+
+  /* Motion Curves & Timings */
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 750ms;
+  --duration-hero-settle: 1200ms;
+  --duration-hover: 260ms;
+  --duration-image-zoom: 700ms;
+}
