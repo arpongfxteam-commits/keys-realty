@@ -64,10 +64,10 @@ export function Navbar({ onSelectTab, onOpenAppraisal }: NavbarProps) {
   return (
     <header
       id="top"
-      className={`sticky top-0 z-40 w-full border-b border-[var(--kr-border-navy-12)] transition-[background-color,box-shadow,backdrop-filter] duration-[280ms] ease-kr-silk motion-reduce:transition-none ${
+      className={`sticky top-0 z-40 w-full border-b transition-[background-color,box-shadow,backdrop-filter,border-color] duration-[320ms] ease-kr-silk motion-reduce:transition-none ${
         scrolled
-          ? 'bg-white/[0.95] backdrop-blur-md shadow-[0_8px_24px_rgba(19,46,80,0.06)]'
-          : 'bg-[var(--kr-bg-white)] shadow-none'
+          ? 'bg-white/[0.72] backdrop-blur-xl backdrop-saturate-150 border-white/40 shadow-[0_8px_32px_rgba(19,46,80,0.10)] supports-[not(backdrop-filter:blur(0))]:bg-white/[0.95]'
+          : 'bg-[var(--kr-bg-white)] border-[var(--kr-border-navy-12)] shadow-none'
       }`}
       data-node-id="21:5"
     >
