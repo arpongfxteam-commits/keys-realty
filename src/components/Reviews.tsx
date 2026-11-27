@@ -31,36 +31,45 @@ export function Reviews({ onOpenAppraisal }: ReviewsProps) {
           </div>
         </ArchitecturalReveal>
 
-        <div className="mt-[48px] grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-[20px]">
+        <div className="mt-[48px] grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] items-stretch gap-[20px]">
           {/* Rating summary */}
-          <ArchitecturalReveal delay={0.06}>
-            <div className="relative h-full overflow-hidden rounded-[18px] bg-[var(--kr-bg-navy-deep)] p-8 sm:p-10 text-white">
+          <ArchitecturalReveal delay={0.06} className="h-full">
+            <div className="relative flex h-full flex-col justify-between gap-10 overflow-hidden rounded-[18px] bg-[var(--kr-bg-navy-deep)] p-8 sm:p-10 text-white">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 h-[280px] w-[280px] rounded-full opacity-40 blur-3xl"
-                style={{ background: 'radial-gradient(circle, rgba(19,161,205,0.55), transparent 70%)' }}
+                className="pointer-events-none absolute -right-28 -top-28 h-[340px] w-[340px] rounded-full opacity-60 blur-3xl"
+                style={{ background: 'radial-gradient(circle, rgba(19,161,205,0.45), transparent 70%)' }}
               />
-              <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <p className="font-light text-[84px] sm:text-[104px] leading-none tracking-[-2px]">
+
+              <div className="relative">
+                <p className="font-medium text-[11px] tracking-[2.2px] text-[var(--kr-accent-cyan)]">
+                  AVERAGE RATING
+                </p>
+                <div className="mt-4 flex items-end gap-5">
+                  <p className="font-light text-[84px] sm:text-[96px] leading-[0.85] tracking-[-2px]">
                     {PROOF.rating}
                   </p>
-                  <StarRow size={22} className="mt-4 text-[#f5c451]" />
-                  <p className="mt-4 text-[15px] leading-[24px] text-white/80">
-                    Average rating from{' '}
-                    <span className="font-medium text-white">{PROOF.reviewCount} reviews</span> on{' '}
-                    {PROOF.source}.
-                  </p>
-                  <p className="mt-1 text-[12px] tracking-[0.4px] text-white/45">
-                    Source: {PROOF.source} agency profile, checked {PROOF.checked}.
-                  </p>
+                  <div className="pb-[6px]">
+                    <StarRow size={20} className="text-[#f5c451]" />
+                    <p className="mt-2 text-[14px] leading-[20px] text-white/80">
+                      <span className="font-medium text-white">{PROOF.reviewCount} reviews</span> on{' '}
+                      {PROOF.source}
+                    </p>
+                  </div>
                 </div>
+              </div>
 
+              <div className="relative flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[12px] leading-[18px] tracking-[0.3px] text-white/50">
+                  Source: {PROOF.source} agency profile
+                  <br />
+                  Checked {PROOF.checked}
+                </p>
                 <a
                   href={PROOF.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-[50px] shrink-0 items-center justify-center gap-2 self-start rounded-full border border-white/35 px-6 font-semibold text-[12px] tracking-[1.4px] text-white transition-colors duration-[260ms] ease-kr-silk hover:border-white/80 hover:bg-white/10 sm:self-end"
+                  className="group inline-flex h-[48px] shrink-0 items-center justify-center gap-2 self-start rounded-full border border-white/30 px-6 font-semibold text-[12px] tracking-[1.4px] text-white transition-colors duration-[260ms] ease-kr-silk hover:border-white/80 hover:bg-white/10 sm:self-auto"
                 >
                   READ ALL {PROOF.reviewCount} REVIEWS
                   <span
@@ -75,7 +84,7 @@ export function Reviews({ onOpenAppraisal }: ReviewsProps) {
           </ArchitecturalReveal>
 
           {/* Seller CTA */}
-          <ArchitecturalReveal delay={0.12}>
+          <ArchitecturalReveal delay={0.12} className="h-full">
             <div className="flex h-full flex-col justify-between gap-8 rounded-[18px] border border-[var(--kr-border-navy-12)] bg-[var(--kr-bg-surface)] p-8 sm:p-10">
               <div>
                 <p className="font-medium text-[11px] tracking-[2.2px] text-[var(--kr-accent-cyan)]">

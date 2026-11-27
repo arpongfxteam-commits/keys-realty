@@ -35,6 +35,7 @@ export function ArchitecturalReveal({
         initial={{ opacity: 0, y: yOffset }}
         animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset }}
         transition={{ duration, delay, ease: ARCHITECTURAL_EASE }}
+        className="h-full"
       >
         {children}
       </motion.div>
