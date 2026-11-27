@@ -234,11 +234,8 @@ export function Hero({
           >
             <StarRow size={15} className="text-[#f5c451]" />
             <span className="font-semibold text-white">{PROOF.rating}</span>
-            <span>
+            <span className="underline decoration-white/30 underline-offset-4">
               from {PROOF.reviewCount} {PROOF.source} reviews
-            </span>
-            <span aria-hidden="true" className="text-white/50 underline-offset-4">
-              ↗
             </span>
           </a>
         </ArchitecturalReveal>
