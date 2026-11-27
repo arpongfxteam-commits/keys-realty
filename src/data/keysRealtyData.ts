@@ -73,6 +73,27 @@ export const PROOF = {
   checked: 'Nov 2026',
 } as const;
 
+export interface Review {
+  /** Reviewer first name only, exactly as shown on RateMyAgent. */
+  name: string;
+  role: 'Seller' | 'Buyer' | 'Landlord';
+  /** Suburb or building, e.g. "Main Beach". */
+  location: string;
+  /** Month and year of the review, e.g. "Oct 2026". */
+  date: string;
+  /** Agent the review is for. */
+  agent: string;
+  /** Verbatim review text from RateMyAgent. Never paraphrase or invent. */
+  text: string;
+}
+
+/**
+ * Real reviews only, copied verbatim from the public RateMyAgent profile (recent,
+ * not from the COVID lockdown period). Leave empty until real ones are added;
+ * the Reviews section renders the verified rating summary on its own.
+ */
+export const REVIEWS: Review[] = [];
+
 export const FEATURED_PROPERTIES: PropertyItem[] = [
   {
     id: '9b-3540-main-beach',

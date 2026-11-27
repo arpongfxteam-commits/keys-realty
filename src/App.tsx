@@ -9,6 +9,7 @@ import { Navbar } from './components/Navbar';
 import { Newsletter } from './components/Newsletter';
 import { OurTeam } from './components/OurTeam';
 import { PropertyModal } from './components/PropertyModal';
+import { Reviews } from './components/Reviews';
 import { Welcome } from './components/Welcome';
 import {
   FEATURED_PROPERTIES,
@@ -122,6 +123,8 @@ export function App() {
           onResetFilters={() => setFilters(INITIAL_FILTERS)}
           onSelectProperty={setSelectedProperty}
         />
+
+        <Reviews onOpenAppraisal={() => setAppraisalMode('sale')} />
 
         <OurTeam />
 
