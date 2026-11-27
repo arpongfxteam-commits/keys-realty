@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AppraisalModal } from './components/AppraisalModal';
+import { ConceptBar } from './components/ConceptBar';
 import { FeaturedProperties } from './components/FeaturedProperties';
 import { Footer } from './components/Footer';
 import { Hero, type SearchFilters } from './components/Hero';
@@ -85,6 +86,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-white text-[var(--kr-text-navy)]" data-node-id="21:4">
+      <ConceptBar />
       <Navbar
         onSelectTab={handleSelectTab}
         onOpenAppraisal={(mode) => setAppraisalMode(mode)}
