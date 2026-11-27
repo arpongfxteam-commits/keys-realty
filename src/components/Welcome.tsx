@@ -1,5 +1,6 @@
-import { WELCOME_STATS, type HeroTab } from '../data/keysRealtyData';
-import { ArchitecturalReveal, StaggerGrid, StaggerItem } from './motion';
+import { PROOF, type HeroTab } from '../data/keysRealtyData';
+import { ArchitecturalReveal } from './motion';
+import { StarRow } from './StarRow';
 
 interface WelcomeProps {
   onSelectCategory: (tab: HeroTab) => void;
@@ -85,23 +86,38 @@ export function Welcome({ onSelectCategory }: WelcomeProps) {
 
             <div className="h-12 lg:h-[80px] shrink-0" />
 
-            <StaggerGrid
-              className="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 lg:flex lg:items-start lg:justify-between"
+            {/* Proof: only the figure we can verify publicly */}
+            <a
+              href={PROOF.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-full flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 border-t border-white/15 pt-8"
               data-node-id="26:45"
             >
-              {WELCOME_STATS.map((stat, idx) => (
-                <StaggerItem key={stat.label} index={idx}>
-                  <div className="flex flex-col items-start gap-[10px]" data-node-id="26:25">
-                    <p className="font-light text-[38px] lg:text-[44px] leading-[46px] lg:leading-[52px] text-white whitespace-nowrap">
-                      {stat.value}
-                    </p>
-                    <p className="font-medium text-[11px] leading-normal tracking-[1.76px] text-[var(--kr-accent-cyan)] whitespace-nowrap">
-                      {stat.label}
-                    </p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
+              <div className="flex items-baseline gap-4">
+                <p className="font-light text-[52px] lg:text-[60px] leading-none text-white">
+                  {PROOF.rating}
+                </p>
+                <StarRow size={18} className="text-[#f5c451]" />
+              </div>
+              <div className="flex flex-col gap-[6px]">
+                <p className="font-normal text-[16px] leading-[24px] text-white">
+                  from {PROOF.reviewCount} reviews on {PROOF.source}
+                </p>
+                <p className="flex items-center gap-2 font-medium text-[11px] leading-normal tracking-[1.76px] text-[var(--kr-accent-cyan)]">
+                  READ THE REVIEWS
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-[260ms] ease-kr-silk group-hover:translate-x-[4px]"
+                  >
+                    →
+                  </span>
+                  <span className="font-normal tracking-[0.6px] text-white/45">
+                    · checked {PROOF.checked}
+                  </span>
+                </p>
+              </div>
+            </a>
           </div>
         </ArchitecturalReveal>
 

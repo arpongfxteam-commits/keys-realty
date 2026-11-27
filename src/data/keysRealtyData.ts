@@ -59,11 +59,19 @@ export const FILTER_OPTIONS = {
   cars: ['CAR', '1+', '2+', '3+'],
 };
 
-export const WELCOME_STATS = [
-  { value: '20+', label: 'YEARS IN MAIN BEACH' },
-  { value: '1,000+', label: 'PROPERTIES SOLD' },
-  { value: '$500M+', label: 'IN SALES VOLUME' },
-];
+/**
+ * Single fact sheet. Only figures that can be checked against a public source.
+ * Do not add years in business, sales counts or sales volume until confirmed by
+ * the agency (their site currently says 30 years in one place and 35 in another).
+ */
+export const PROOF = {
+  rating: '5.0',
+  reviewCount: 393,
+  source: 'RateMyAgent',
+  sourceUrl:
+    'https://www.ratemyagent.com.au/real-estate-agency/keys-realty-ah185/sales/overview',
+  checked: 'Nov 2026',
+} as const;
 
 export const FEATURED_PROPERTIES: PropertyItem[] = [
   {
