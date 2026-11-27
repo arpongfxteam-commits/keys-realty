@@ -208,7 +208,8 @@ export function Footer({ onSelectTab, onOpenAppraisal }: FooterProps) {
               className="font-normal text-[13px] leading-[20px] text-[var(--kr-text-slate)] text-center"
               data-node-id="47:324"
             >
-              © 2026 Keys Realty Gold Coast. All rights reserved.
+              Unofficial concept homepage by Zenlyx. Not the Keys Realty live website.
+              Logos and photography belong to Keys Realty.
             </p>
           </div>
         </div>
