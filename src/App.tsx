@@ -101,9 +101,19 @@ export function App() {
               .querySelector('#featured-properties')
               ?.scrollIntoView({ behavior: 'smooth' })
           }
+          onOpenAppraisal={() => setAppraisalMode('sale')}
+          onBrowseSales={() => {
+            handleSelectTab('SALES');
+            document
+              .querySelector('#featured-properties')
+              ?.scrollIntoView({ behavior: 'smooth' });
+          }}
         />
 
-        <Welcome onSelectCategory={handleSelectTab} />
+        <Welcome
+          onSelectCategory={handleSelectTab}
+          onOpenAppraisal={() => setAppraisalMode('sale')}
+        />
 
         <FeaturedProperties
           properties={filteredProperties}

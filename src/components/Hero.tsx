@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import {
-  FILTER_OPTIONS,
-  HERO_TABS,
-  type HeroTab,
-} from '../data/keysRealtyData';
+import { FILTER_OPTIONS, PROOF, type HeroTab } from '../data/keysRealtyData';
+import { StarRow } from './StarRow';
 import { ARCHITECTURAL_EASE, ArchitecturalReveal, LineMaskReveal, SILK_EASE } from './motion';
 
 export interface SearchFilters {
@@ -22,6 +19,8 @@ interface HeroProps {
   filters: SearchFilters;
   onChangeFilters: (next: SearchFilters) => void;
   onSubmitSearch: () => void;
+  onOpenAppraisal: () => void;
+  onBrowseSales: () => void;
 }
 
 interface CustomDropdownProps {
@@ -125,7 +124,13 @@ function CustomDropdown({
   );
 }
 
-export function Hero({ filters, onChangeFilters, onSubmitSearch }: HeroProps) {
+export function Hero({
+  filters,
+  onChangeFilters,
+  onSubmitSearch,
+  onOpenAppraisal,
+  onBrowseSales,
+}: HeroProps) {
   const [localQuery, setLocalQuery] = useState(filters.query);
   const prefersReduced = useReducedMotion();
 
@@ -135,14 +140,9 @@ export function Hero({ filters, onChangeFilters, onSubmitSearch }: HeroProps) {
     onSubmitSearch();
   };
 
-  const handleTabSelect = (tab: HeroTab) => {
-    const mappedType = tab === 'SALES' ? 'BUY' : tab === 'RENTALS' ? 'RENT' : 'SOLD';
-    onChangeFilters({ ...filters, tab, listingType: mappedType });
-  };
-
   return (
     <section
-      className="relative w-full min-h-[640px] lg:h-[880px] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 py-16 lg:py-0"
+      className="relative w-full min-h-[760px] lg:min-h-[900px] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 py-16 lg:py-0"
       data-node-id="24:57"
     >
       {/* Background image with signature 1.2s settle */}
@@ -166,63 +166,87 @@ export function Hero({ filters, onChangeFilters, onSubmitSearch }: HeroProps) {
         className="relative z-10 flex flex-col items-center w-full max-w-[852px]"
         data-node-id="24:58"
       >
-        {/* Tabs (stagger step 1) */}
-        <ArchitecturalReveal immediate delay={0.04} yOffset={14} duration={0.65} className="w-full">
-          <div
-            className="flex items-center justify-between w-full gap-4 sm:gap-8"
-            data-node-id="24:59"
-            role="tablist"
-            aria-label="Property search category"
-          >
-            {HERO_TABS.map((tab) => {
-              const isActive = filters.tab === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleTabSelect(tab)}
-                  className="flex items-center gap-3 sm:gap-[20px] cursor-pointer py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kr-accent-cyan)]"
-                >
-                  <span
-                    className={`block h-px w-8 sm:w-[64px] transition-colors duration-[260ms] ease-kr-silk ${
-                      isActive
-                        ? 'bg-[var(--kr-overlay-tab-active)]'
-                        : 'bg-[var(--kr-overlay-tab-inactive)]'
-                    }`}
-                  />
-                  <span
-                    className={`font-semibold text-[12px] sm:text-[13px] leading-normal tracking-[1.04px] whitespace-nowrap transition-colors duration-[260ms] ease-kr-silk ${
-                      isActive
-                        ? 'text-white'
-                        : 'text-[var(--kr-text-white-55)] hover:text-white/85'
-                    }`}
-                  >
-                    {tab}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Eyebrow */}
+        <ArchitecturalReveal immediate delay={0.02} yOffset={12} duration={0.6}>
+          <p className="font-medium text-[11px] sm:text-[12px] leading-normal tracking-[2.4px] text-white/85 text-center">
+            SELLING IN MAIN BEACH?
+          </p>
         </ArchitecturalReveal>
 
-        <div className="h-7 sm:h-[44px] shrink-0" />
+        <div className="h-4 sm:h-5 shrink-0" />
 
-        {/* Masked Headline Line-Rise (0.75s, settles cleanly within 900ms) */}
+        {/* Masked Headline Line-Rise */}
         <LineMaskReveal immediate delay={0.06} duration={0.75}>
           <h1
-            className="font-medium text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.2] lg:leading-normal text-center text-white tracking-[1.2px] lg:tracking-[1.92px]"
+            className="font-medium text-[40px] sm:text-[56px] lg:text-[72px] leading-[1.05] text-center text-white tracking-[-0.5px] lg:tracking-[-1px]"
             data-node-id="24:70"
           >
-            YOUR GOLD COAST HOME AWAITS
+            Main Beach, proven.
           </h1>
         </LineMaskReveal>
 
-        <div className="h-7 sm:h-[40px] shrink-0" />
+        <div className="h-5 sm:h-6 shrink-0" />
+
+        <ArchitecturalReveal immediate delay={0.12} yOffset={14} duration={0.65}>
+          <p className="max-w-[600px] font-light text-[16px] sm:text-[18px] leading-[26px] sm:leading-[30px] text-center text-white/90">
+            Find out what your home could sell for, with a free, no-obligation appraisal
+            from Keys Realty&rsquo;s local team.
+          </p>
+        </ArchitecturalReveal>
+
+        <div className="h-7 sm:h-9 shrink-0" />
+
+        {/* Primary + secondary actions */}
+        <ArchitecturalReveal immediate delay={0.16} yOffset={14} duration={0.65}>
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+            <button
+              type="button"
+              onClick={onOpenAppraisal}
+              className="group inline-flex h-[56px] items-center justify-center gap-3 rounded-full bg-[var(--kr-accent-cyan)] px-8 font-semibold text-[13px] tracking-[1.6px] text-white shadow-[0_14px_34px_-12px_rgba(19,161,205,0.75)] transition-[background-color,transform,box-shadow] duration-[260ms] ease-kr-silk hover:bg-[#0f8fb8] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#132e50]"
+            >
+              GET A FREE APPRAISAL
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-[260ms] ease-kr-silk group-hover:translate-x-[3px]"
+              >
+                →
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={onBrowseSales}
+              className="inline-flex h-[56px] items-center justify-center rounded-full border border-white/45 px-7 font-semibold text-[13px] tracking-[1.6px] text-white backdrop-blur-[2px] transition-colors duration-[260ms] ease-kr-silk hover:bg-white/10 hover:border-white/80 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              BROWSE HOMES FOR SALE
+            </button>
+          </div>
+        </ArchitecturalReveal>
+
+        <div className="h-6 sm:h-7 shrink-0" />
+
+        {/* Proof row */}
+        <ArchitecturalReveal immediate delay={0.2} yOffset={10} duration={0.6}>
+          <a
+            href={PROOF.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[13px] text-white/90 hover:text-white transition-colors duration-[220ms]"
+          >
+            <StarRow size={15} className="text-[#f5c451]" />
+            <span className="font-semibold text-white">{PROOF.rating}</span>
+            <span>
+              from {PROOF.reviewCount} {PROOF.source} reviews
+            </span>
+            <span aria-hidden="true" className="text-white/50 underline-offset-4">
+              ↗
+            </span>
+          </a>
+        </ArchitecturalReveal>
+
+        <div className="h-10 sm:h-12 shrink-0" />
 
         {/* Staggered Search Bar + Filters (100ms offset) */}
-        <ArchitecturalReveal immediate delay={0.16} yOffset={18} duration={0.7} className="w-full">
+        <ArchitecturalReveal immediate delay={0.24} yOffset={18} duration={0.7} className="w-full">
           <form onSubmit={handleSubmit} className="w-full" data-node-id="24:72">
             <div className="flex flex-col sm:flex-row w-full">
               <div className="w-full sm:w-[128px] shrink-0" data-node-id="24:73">
@@ -334,10 +358,10 @@ export function Hero({ filters, onChangeFilters, onSubmitSearch }: HeroProps) {
       {/* Bottom Location Badge (staggered 100ms after search) */}
       <ArchitecturalReveal
         immediate
-        delay={0.26}
+        delay={0.3}
         yOffset={12}
         duration={0.65}
-        className="relative z-10 mt-10 lg:mt-0 lg:absolute lg:top-[769.37px] lg:left-1/2 lg:-translate-x-1/2"
+        className="relative z-10 mt-10"
       >
         <div className="flex items-center gap-[10px]" data-node-id="24:104">
           <img
@@ -348,7 +372,7 @@ export function Hero({ filters, onChangeFilters, onSubmitSearch }: HeroProps) {
             className="w-[18px] h-[18px] shrink-0"
           />
           <p className="font-medium text-[12px] sm:text-[13px] leading-normal tracking-[1.04px] text-[var(--kr-text-white-90)] whitespace-pre">
-            {'MAIN BEACH, GOLD COAST    24° C'}
+            MAIN BEACH · GOLD COAST
           </p>
         </div>
       </ArchitecturalReveal>

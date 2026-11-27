@@ -4,9 +4,10 @@ import { StarRow } from './StarRow';
 
 interface WelcomeProps {
   onSelectCategory: (tab: HeroTab) => void;
+  onOpenAppraisal: () => void;
 }
 
-export function Welcome({ onSelectCategory }: WelcomeProps) {
+export function Welcome({ onSelectCategory, onOpenAppraisal }: WelcomeProps) {
   const handleCategoryClick = (tab: HeroTab) => {
     onSelectCategory(tab);
     document.querySelector('#featured-properties')?.scrollIntoView({ behavior: 'smooth' });
@@ -29,13 +30,20 @@ export function Welcome({ onSelectCategory }: WelcomeProps) {
               className="font-medium text-[11px] leading-normal tracking-[2.2px] text-[var(--kr-accent-cyan)]"
               data-node-id="26:31"
             >
-              WELCOME TO KEYS REALTY
+              FOR MAIN BEACH SELLERS
             </p>
 
             <div className="h-[18px] shrink-0" />
 
+            <h2 className="font-normal text-[32px] sm:text-[38px] lg:text-[44px] leading-[1.15] tracking-[-0.4px] text-white">
+              Know your price before
+              <br className="hidden sm:block" /> you choose your agent.
+            </h2>
+
+            <div className="h-[22px] shrink-0" />
+
             <p
-              className="font-light text-[21px] sm:text-[24px] lg:text-[27px] leading-[34px] lg:leading-[44px] text-white"
+              className="font-light text-[17px] sm:text-[19px] lg:text-[21px] leading-[28px] lg:leading-[34px] text-white/80"
               data-node-id="26:33"
             >
               Selling up and moving on can be fraught with stress, but with Keys Realty the journey
@@ -49,12 +57,12 @@ export function Welcome({ onSelectCategory }: WelcomeProps) {
             <div className="flex flex-wrap items-start gap-8 sm:gap-[40px]" data-node-id="26:35">
               <button
                 type="button"
-                onClick={() => handleCategoryClick('SALES')}
+                onClick={onOpenAppraisal}
                 className="group flex items-center gap-[12px] pb-[8px] border-b border-[var(--kr-border-white-35)] hover:border-white/75 transition-colors duration-[260ms] ease-kr-silk cursor-pointer"
                 data-node-id="26:36"
               >
                 <span className="font-semibold text-[12px] leading-normal tracking-[1.92px] text-white whitespace-nowrap">
-                  PROPERTY SALES
+                  GET A FREE APPRAISAL
                 </span>
                 <img
                   src="/assets/icon-arrow-right-cyan.svg"
@@ -67,12 +75,12 @@ export function Welcome({ onSelectCategory }: WelcomeProps) {
 
               <button
                 type="button"
-                onClick={() => handleCategoryClick('RENTALS')}
+                onClick={() => handleCategoryClick('SOLD')}
                 className="group flex items-center gap-[12px] pb-[8px] border-b border-[var(--kr-border-white-35)] hover:border-white/75 transition-colors duration-[260ms] ease-kr-silk cursor-pointer"
                 data-node-id="26:40"
               >
                 <span className="font-semibold text-[12px] leading-normal tracking-[1.92px] text-white whitespace-nowrap">
-                  PROPERTY RENTALS
+                  SEE RECENT SALES
                 </span>
                 <img
                   src="/assets/icon-arrow-right-cyan.svg"
@@ -84,7 +92,7 @@ export function Welcome({ onSelectCategory }: WelcomeProps) {
               </button>
             </div>
 
-            <div className="h-12 lg:h-[80px] shrink-0" />
+            <div className="h-12 lg:h-[64px] shrink-0" />
 
             {/* Proof: only the figure we can verify publicly */}
             <a
