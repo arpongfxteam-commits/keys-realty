@@ -7,40 +7,6 @@ import {
   getCappedStaggerDelay,
 } from './motion';
 
-function buildOffsets(
-  viewportWidth: number,
-  cardWidth: number,
-  gap: number,
-  count: number
-): number[] {
-  if (viewportWidth <= 0 || count <= 0) return [0];
-
-  const trackWidth = count * cardWidth + Math.max(0, count - 1) * gap;
-  const maxTranslate = Math.max(0, Math.round(trackWidth - viewportWidth));
-  if (maxTranslate <= 4) return [0];
-
-  const step = cardWidth + gap;
-  const offsets: number[] = [0];
-
-  while (true) {
-    const last = offsets[offsets.length - 1];
-    const next = last + step;
-
-    if (next >= maxTranslate - 36) {
-      if (maxTranslate - last > 36) {
-        offsets.push(maxTranslate);
-      } else if (offsets.length > 1) {
-        offsets[offsets.length - 1] = maxTranslate;
-      }
-      break;
-    }
-
-    offsets.push(next);
-  }
-
-  return offsets;
-}
-
 interface TeamCardProps {
   member: TeamMember;
   isFeatured: boolean;
@@ -326,51 +292,58 @@ function TeamCard({
 }
 
 export function OurTeam() {
+  const memberCount = TEAM_MEMBERS.length;
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [tappedId, setTappedId] = useState<string | null>(null);
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [offsets, setOffsets] = useState<number[]>([0]);
+  // Infinite loop: the list is rendered three times and we translate within the middle copy.
+  const [position, setPosition] = useState<number>(0);
+  const [instantJump, setInstantJump] = useState<boolean>(false);
+  const [step, setStep] = useState<number>(300);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const touchStartXRef = useRef<number | null>(null);
+  const isAnimatingRef = useRef<boolean>(false);
 
   const cardsInView = useInView(viewportRef, { once: true, amount: 0.1 });
   const prefersReduced = useReducedMotion() ?? false;
 
-  const recalculateOffsets = useCallback(() => {
-    const viewportEl = viewportRef.current;
+  const loopedMembers = [0, 1, 2].flatMap((copy) =>
+    TEAM_MEMBERS.map((member, index) => ({
+      member,
+      index,
+      copy,
+      key: `${copy}-${member.id}`,
+    })),
+  );
+
+  const measureStep = useCallback(() => {
     const trackEl = trackRef.current;
-    if (!viewportEl || !trackEl) return;
-
-    const viewportWidth = viewportEl.clientWidth;
-    const firstCard = trackEl.firstElementChild as HTMLElement | null;
-    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 280;
-    const computedStyle = window.getComputedStyle(trackEl);
-    const parsedGap = parseFloat(computedStyle.columnGap || computedStyle.gap || '20');
-    const gap = Number.isFinite(parsedGap) ? parsedGap : 20;
-
-    const nextOffsets = buildOffsets(viewportWidth, cardWidth, gap, TEAM_MEMBERS.length);
-    setOffsets(nextOffsets);
-    setCurrentIndex((prev) => Math.min(prev, Math.max(0, nextOffsets.length - 1)));
+    if (!trackEl) return;
+    const first = trackEl.children[0] as HTMLElement | undefined;
+    const second = trackEl.children[1] as HTMLElement | undefined;
+    if (first && second) {
+      const next = second.offsetLeft - first.offsetLeft;
+      if (next > 0) setStep(next);
+    }
   }, []);
 
   useEffect(() => {
-    recalculateOffsets();
+    measureStep();
 
     const viewportEl = viewportRef.current;
     if (!viewportEl) return;
 
     if (typeof ResizeObserver !== 'undefined') {
-      const observer = new ResizeObserver(() => recalculateOffsets());
+      const observer = new ResizeObserver(() => measureStep());
       observer.observe(viewportEl);
       return () => observer.disconnect();
     }
 
-    window.addEventListener('resize', recalculateOffsets);
-    return () => window.removeEventListener('resize', recalculateOffsets);
-  }, [recalculateOffsets]);
+    window.addEventListener('resize', measureStep);
+    return () => window.removeEventListener('resize', measureStep);
+  }, [measureStep]);
 
   useEffect(() => {
     if (!tappedId) return;
@@ -385,27 +358,36 @@ export function OurTeam() {
     return () => document.removeEventListener('pointerdown', handleOutsidePointer);
   }, [tappedId]);
 
-  const maxIndex = Math.max(0, offsets.length - 1);
-  const canPrev = currentIndex > 0;
-  const canNext = currentIndex < maxIndex;
-  const currentOffset = offsets[Math.min(currentIndex, maxIndex)] ?? 0;
+  const lockTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(lockTimerRef.current), []);
 
   const handleStep = (direction: 'prev' | 'next') => {
+    if (isAnimatingRef.current) return;
+    isAnimatingRef.current = true;
     setTappedId(null);
-    setCurrentIndex((prev) => {
-      if (direction === 'prev') return Math.max(0, prev - 1);
-      return Math.min(maxIndex, prev + 1);
-    });
+    setHoveredId(null);
+    setInstantJump(false);
+    setPosition((prev) => prev + (direction === 'next' ? 1 : -1));
+
+    // After the slide (550ms) finishes, silently snap back into the middle copy
+    // (visually identical) and unlock the controls.
+    window.clearTimeout(lockTimerRef.current);
+    lockTimerRef.current = window.setTimeout(() => {
+      setInstantJump(true);
+      setPosition((prev) => ((prev % memberCount) + memberCount) % memberCount);
+      isAnimatingRef.current = false;
+    }, 650);
   };
 
-  const handleToggleTap = (memberId: string, pointerType: string) => {
+  const handleToggleTap = (cardKey: string, pointerType: string) => {
     const isCoarseOrCompact =
       pointerType !== 'mouse' ||
       window.innerWidth < 1024 ||
       window.matchMedia('(hover: none)').matches;
 
     if (!isCoarseOrCompact) return;
-    setTappedId((prev) => (prev === memberId ? null : memberId));
+    setTappedId((prev) => (prev === cardKey ? null : cardKey));
   };
 
   return (
@@ -448,13 +430,8 @@ export function OurTeam() {
             <button
               type="button"
               aria-label="Previous team members"
-              disabled={!canPrev}
               onClick={() => handleStep('prev')}
-              className={`group h-[56px] w-[56px] rounded-full border flex items-center justify-center transition-all duration-[220ms] ease-kr-silk motion-reduce:transition-none ${
-                canPrev
-                  ? 'bg-[var(--kr-accent-cyan)] border-transparent hover:bg-[#0f8fb8] cursor-pointer'
-                  : 'bg-[var(--kr-accent-cyan-muted)] border-transparent cursor-not-allowed'
-              }`}
+              className="group h-[56px] w-[56px] rounded-full border border-transparent bg-[var(--kr-accent-cyan)] hover:bg-[#0f8fb8] active:scale-95 flex items-center justify-center cursor-pointer transition-all duration-[220ms] ease-kr-silk motion-reduce:transition-none"
               data-node-id="36:239"
             >
               <img
@@ -462,22 +439,15 @@ export function OurTeam() {
                 alt=""
                 width={20}
                 height={20}
-                className={`w-[20px] h-[20px] transition-transform duration-[220ms] ease-kr-silk motion-reduce:transition-none motion-reduce:transform-none ${
-                  canPrev ? 'group-hover:-translate-x-[2px]' : 'opacity-90'
-                }`}
+                className="w-[20px] h-[20px] transition-transform duration-[220ms] ease-kr-silk motion-reduce:transition-none motion-reduce:transform-none group-hover:-translate-x-[2px]"
               />
             </button>
 
             <button
               type="button"
               aria-label="Next team members"
-              disabled={!canNext}
               onClick={() => handleStep('next')}
-              className={`group h-[56px] w-[56px] rounded-full border flex items-center justify-center transition-all duration-[220ms] ease-kr-silk motion-reduce:transition-none ${
-                canNext
-                  ? 'bg-[var(--kr-accent-cyan)] border-transparent hover:bg-[#0f8fb8] cursor-pointer'
-                  : 'bg-[var(--kr-accent-cyan-muted)] border-transparent cursor-not-allowed'
-              }`}
+              className="group h-[56px] w-[56px] rounded-full border border-transparent bg-[var(--kr-accent-cyan)] hover:bg-[#0f8fb8] active:scale-95 flex items-center justify-center cursor-pointer transition-all duration-[220ms] ease-kr-silk motion-reduce:transition-none"
               data-node-id="36:242"
             >
               <img
@@ -485,9 +455,7 @@ export function OurTeam() {
                 alt=""
                 width={20}
                 height={20}
-                className={`w-[20px] h-[20px] transition-transform duration-[220ms] ease-kr-silk motion-reduce:transition-none motion-reduce:transform-none ${
-                  canNext ? 'group-hover:translate-x-[2px]' : 'opacity-90'
-                }`}
+                className="w-[20px] h-[20px] transition-transform duration-[220ms] ease-kr-silk motion-reduce:transition-none motion-reduce:transform-none group-hover:translate-x-[2px]"
               />
             </button>
           </div>
@@ -507,8 +475,8 @@ export function OurTeam() {
           if (startX === null) return;
           const endX = e.changedTouches[0]?.clientX ?? startX;
           const deltaX = endX - startX;
-          if (deltaX <= -44 && canNext) handleStep('next');
-          if (deltaX >= 44 && canPrev) handleStep('prev');
+          if (deltaX <= -44) handleStep('next');
+          if (deltaX >= 44) handleStep('prev');
         }}
       >
         <div
@@ -518,23 +486,23 @@ export function OurTeam() {
           <motion.div
             ref={trackRef}
             className="flex items-start gap-[20px] w-max will-change-transform"
-            animate={{ x: -currentOffset }}
+            animate={{ x: -(memberCount + position) * step }}
             transition={
-              prefersReduced
-                ? { duration: 0.01 }
-                : { duration: 0.55, ease: ARCHITECTURAL_EASE }
-            }
-            data-node-id="36:246"
+              instantJump
+                ? { duration: 0 }
+                : prefersReduced
+                  ? { duration: 0.01 }
+                  : { duration: 0.55, ease: ARCHITECTURAL_EASE }
+            }            data-node-id="36:246"
           >
-            {TEAM_MEMBERS.map((member, index) => {
+            {loopedMembers.map(({ member, index, copy, key }) => {
               const isEngaged =
-                hoveredId === member.id ||
-                focusedId === member.id ||
-                tappedId === member.id;
+                hoveredId === key || focusedId === key || tappedId === key;
 
               return (
                 <motion.div
-                  key={member.id}
+                  key={key}
+                  aria-hidden={copy !== 1 ? true : undefined}
                   initial={prefersReduced ? false : { opacity: 0, y: 24 }}
                   animate={
                     prefersReduced || cardsInView
@@ -553,16 +521,16 @@ export function OurTeam() {
                     isFeatured={index === 0}
                     isEngaged={isEngaged}
                     prefersReduced={prefersReduced}
-                    onMouseEnter={() => setHoveredId(member.id)}
+                    onMouseEnter={() => setHoveredId(key)}
                     onMouseLeave={() =>
-                      setHoveredId((prev) => (prev === member.id ? null : prev))
+                      setHoveredId((prev) => (prev === key ? null : prev))
                     }
-                    onFocusCard={() => setFocusedId(member.id)}
+                    onFocusCard={() => setFocusedId(key)}
                     onBlurCard={() =>
-                      setFocusedId((prev) => (prev === member.id ? null : prev))
+                      setFocusedId((prev) => (prev === key ? null : prev))
                     }
                     onToggleTap={(pointerType) =>
-                      handleToggleTap(member.id, pointerType)
+                      handleToggleTap(key, pointerType)
                     }
                   />
                 </motion.div>
